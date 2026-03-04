@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos de Ganadería — Tu fuente ganadera de confianza</title>
+  <meta name="description"
+    content="Catálogo completo de productos ganaderos: carne, leche, forrajes, vacunas, equipos y más. Sector agropecuario ecuatoriano." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐄</text></svg>" />
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="preloader-icon">🐄</div>
+    <div class="preloader-bar">
+      <div class="preloader-fill"></div>
+    </div>
+    <p class="preloader-text">Cargando...</p>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a class="nav-logo" href="index.html">
+      <div class="logo-icon">🐄</div>
+      <div><span>Productos de Ganadería</span><small>Sector Agropecuario</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="informacion.html">Información</a></li>
+      <li><a href="contacto.html" class="nav-cta">Contacto</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🌿 Ganadería &amp; Agricultura Ecuatoriana</span>
+      <h1>Todo lo que el <em>campo</em> necesita, en un solo lugar</h1>
+      <p>Desde productos de origen animal hasta insumos veterinarios y equipos especializados. El catálogo más completo
+        del sector ganadero.</p>
+      <div class="hero-buttons">
+        <a href="catalogo.html" class="btn-primary">📦 Explorar Catálogo</a>
+        <a href="#about" class="btn-secondary">🔍 Conocer más</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">24+</div>
+          <div class="stat-label">Productos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Categorías</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Ganadero</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Ecuador</div>
+          <div class="stat-label">Cobertura</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Desplazar</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="t-icon">✅</span><span>Información 100% verificada</span></div>
+    <div class="trust-item"><span class="t-icon">🐄</span><span>Ganadería sostenible</span></div>
+    <div class="trust-item"><span class="t-icon">💉</span><span>Respaldado por expertos veterinarios</span></div>
+    <div class="trust-item"><span class="t-icon">🌿</span><span>Buenas Prácticas Ganaderas (BPG)</span></div>
+    <div class="trust-item"><span class="t-icon">🇪🇨</span><span>Sector Agropecuario Ecuatoriano</span></div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="section-header fade-in">
+      <span class="section-tag">Categorías</span>
+      <h2>Explora por <span>área</span></h2>
+      <p>Todo el sector ganadero organizado en categorías claras y fáciles de navegar</p>
+      <div class="divider"></div>
+    </div>
+    <div class="categories-grid">
+      <a href="catalogo.html?filter=animal" class="cat-card fade-in">
+        <div class="cat-img-wrap">
+          <img src="images/prod_carne.jpg" alt="Productos de Origen Animal" />
+          <div class="cat-img-overlay"></div>
+          <div class="cat-emoji-overlay">🐄</div>
+        </div>
+        <div class="cat-body">
+          <h3>Origen Animal</h3>
+          <p>Carne, leche, cuero, lana, huevos y miel</p>
+          <span class="cat-count">6 productos</span>
+        </div>
+      </a>
+      <a href="catalogo.html?filter=alimento" class="cat-card fade-in">
+        <div class="cat-img-wrap">
+          <img src="images/prod_forraje.jpg" alt="Alimentos y Nutrición" />
+          <div class="cat-img-overlay"></div>
+          <div class="cat-emoji-overlay">🌾</div>
+        </div>
+        <div class="cat-body">
+          <h3>Alimentos y Nutrición</h3>
+          <p>Forrajes, concentrados, sales y suplementos</p>
+          <span class="cat-count">6 productos</span>
+        </div>
+      </a>
+      <a href="catalogo.html?filter=veterinaria" class="cat-card fade-in">
+        <div class="cat-img-wrap">
+          <img src="images/prod_veterinaria.jpg" alt="Insumos Veterinarios" />
+          <div class="cat-img-overlay"></div>
+          <div class="cat-emoji-overlay">💉</div>
+        </div>
+        <div class="cat-body">
+          <h3>Insumos Veterinarios</h3>
+          <p>Vacunas, antibióticos y antiparasitarios</p>
+          <span class="cat-count">6 productos</span>
+        </div>
+      </a>
+      <a href="catalogo.html?filter=equipo" class="cat-card fade-in">
+        <div class="cat-img-wrap">
+          <img src="images/prod_equipos.jpg" alt="Equipos y Herramientas" />
+          <div class="cat-img-overlay"></div>
+          <div class="cat-emoji-overlay">🔧</div>
+        </div>
+        <div class="cat-body">
+          <h3>Equipos y Herramientas</h3>
+          <p>Ordeño, cercas y herramientas de campo</p>
+          <span class="cat-count">6 productos</span>
+        </div>
+      </a>
+      <a href="informacion.html" class="cat-card fade-in">
+        <div class="cat-img-wrap"
+          style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9); height:160px; display:flex; align-items:center; justify-content:center; font-size:4rem;">
+          📚
+          <div class="cat-img-overlay"></div>
+          <div class="cat-emoji-overlay">📖</div>
+        </div>
+        <div class="cat-body">
+          <h3>Área Educativa</h3>
+          <p>Razas, buenas prácticas y calendario sanitario</p>
+          <span class="cat-count">Artículos</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS COUNTER -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <span class="icon">🐄</span>
+        <div class="counter" data-target="24">0</div>
+        <div class="label">Productos Disponibles</div>
+      </div>
+      <div class="stat-card fade-in">
+        <span class="icon">💉</span>
+        <div class="counter" data-target="6">0</div>
+        <div class="label">Insumos Veterinarios</div>
+      </div>
+      <div class="stat-card fade-in">
+        <span class="icon">🌾</span>
+        <div class="counter" data-target="12">0</div>
+        <div class="label">Alimentos y Forrajes</div>
+      </div>
+      <div class="stat-card fade-in">
+        <span class="icon">📚</span>
+        <div class="counter" data-target="16">0</div>
+        <div class="label">Artículos Educativos</div>
+      </div>
+      <div class="stat-card fade-in">
+        <span class="icon">🐮</span>
+        <div class="counter" data-target="10">0</div>
+        <div class="label">Razas Documentadas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="featured-section">
+    <div class="section-header fade-in">
+      <span class="section-tag">Productos Destacados</span>
+      <h2>Lo más <span>popular</span></h2>
+      <p>Los productos ganaderos más consultados del catálogo</p>
+      <div class="divider"></div>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card fade-in" data-category="animal" data-name="carne de res" data-desc="bovino proteína">
+        <div class="product-img-wrap">
+          <img src="images/prod_carne.jpg" alt="Carne de Res" />
+          <span class="product-badge badge-pop">Popular</span>
+          <span class="product-emoji">🥩</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Origen Animal</p>
+          <h3>Carne de Res</h3>
+          <p>Proteína de alto valor biológico. Rica en hierro y vitaminas del grupo B. Principal producto de la
+            ganadería bovina.</p>
+          <div class="product-footer"><button class="more-btn" data-product="carne">Ver detalle →</button></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" data-category="animal" data-name="leche derivados lácteos"
+        data-desc="queso mantequilla yogur">
+        <div class="product-img-wrap">
+          <img src="images/prod_leche.jpg" alt="Leche y Derivados" />
+          <span class="product-badge badge-pop">Popular</span>
+          <span class="product-emoji">🥛</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Origen Animal</p>
+          <h3>Leche y Derivados</h3>
+          <p>Queso, mantequilla, yogur y crema. La base de la ganadería lechera y la economía familiar rural.</p>
+          <div class="product-footer"><button class="more-btn" data-product="leche">Ver detalle →</button></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" data-category="alimento" data-name="forraje pasto heno"
+        data-desc="alimentación bovinos rumiantes">
+        <div class="product-img-wrap">
+          <img src="images/prod_forraje.jpg" alt="Forrajes y Pastos" />
+          <span class="product-badge badge-nat">Natural</span>
+          <span class="product-emoji">🌾</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Alimentos y Nutrición</p>
+          <h3>Forrajes y Pastos</h3>
+          <p>Base de la alimentación bovina. Pastos naturales, mejorados y ensilaje para ganadería sostenible.</p>
+          <div class="product-footer"><button class="more-btn" data-product="forraje">Ver detalle →</button></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" data-category="veterinaria" data-name="vacuna aftosa brucelosis"
+        data-desc="prevención enfermedades salud animal">
+        <div class="product-img-wrap">
+          <img src="images/prod_veterinaria.jpg" alt="Vacunas Ganaderas" />
+          <span class="product-emoji">💉</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Insumos Veterinarios</p>
+          <h3>Vacunas Ganaderas</h3>
+          <p>Fiebre aftosa, brucelosis y ántrax. La prevención es la mejor inversión en ganadería.</p>
+          <div class="product-footer"><button class="more-btn" data-product="vacuna">Ver detalle →</button></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" data-category="alimento" data-name="concentrado balanceado pienso"
+        data-desc="proteína ganado nutrición">
+        <div class="product-img-wrap"
+          style="background:linear-gradient(135deg,#fff8e1,#ffcc80); display:flex; align-items:center; justify-content:center; font-size:5rem; height:210px;">
+          🌽</div>
+        <div class="product-info">
+          <p class="product-cat">Alimentos y Nutrición</p>
+          <h3>Concentrado Balanceado</h3>
+          <p>Alimento completo con proteínas, carbohidratos y micronutrientes para mayor productividad del hato.</p>
+          <div class="product-footer"><button class="more-btn" data-product="concentrado">Ver detalle →</button></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" data-category="equipo" data-name="equipo ordeño lechería"
+        data-desc="ordeñadora pezonera balde">
+        <div class="product-img-wrap">
+          <img src="images/prod_equipos.jpg" alt="Equipos de Ordeño" />
+          <span class="product-emoji">🪣</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Equipos y Herramientas</p>
+          <h3>Equipos de Ordeño</h3>
+          <p>Desde baldes y pezoneras hasta ordeñadoras mecánicas de alta eficiencia para fincas lecheras.</p>
+          <div class="product-footer"><button class="more-btn" data-product="ordenho">Ver detalle →</button></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="center-btn fade-in">
+      <a href="catalogo.html" class="btn-primary">Ver los 24 productos del catálogo →</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in-left">
+        <img src="images/about_team.jpg" alt="Equipo de ganaderos" />
+        <div class="about-img-badge">
+          <div class="badge-icon">🌱</div>
+          <div>
+            <strong>100%</strong>
+            <span>Ganadería Sostenible</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content fade-in-right">
+        <div class="section-header" style="text-align:left;">
+          <span class="section-tag">Sobre el Proyecto</span>
+          <h2>¿Por qué <span>Productos de Ganadería</span>?</h2>
+          <div class="divider" style="margin-left:0;"></div>
+        </div>
+        <p class="about-text">
+          La ganadería es una de las actividades más importantes de la economía rural ecuatoriana y latinoamericana.
+          Este sitio web nació como proyecto educativo para centralizar, organizar y difundir información sobre todos
+          los productos, insumos y prácticas del sector ganadero, desde la producción de carne y leche hasta el manejo
+          veterinario y los equipos de campo.
+        </p>
+        <div class="about-features">
+          <div class="about-feat">
+            <span class="feat-icon">🥩</span>
+            <div>
+              <strong>Productos de calidad</strong>
+              <span>Información nutricional y usos de cada producto ganadero</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">💉</span>
+            <div>
+              <strong>Salud animal</strong>
+              <span>Vacunas, antiparasitarios y buenas prácticas veterinarias</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">🌾</span>
+            <div>
+              <strong>Nutrición bovina</strong>
+              <span>Forrajes, concentrados y suplementos para mejor producción</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">📚</span>
+            <div>
+              <strong>Contenido educativo</strong>
+              <span>Razas, glosario, FAQ y calendario sanitario completo</span>
+            </div>
+          </div>
+        </div>
+        <a href="informacion.html" class="btn-primary" style="display:inline-flex;">📖 Ver sección educativa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="search-section">
+    <h2>¿Qué producto estás buscando?</h2>
+    <p>Busca entre más de 24 productos del sector ganadero en tiempo real</p>
+    <div class="search-wrap">
+      <div class="search-box">
+        <input type="text" id="homeSearch" placeholder="Ej: vacuna, concentrado, leche, heno..." />
+        <button id="homeSearchBtn">Buscar 🔍</button>
+      </div>
+      <div class="search-tags">
+        <span class="search-tag" onclick="quickSearch('carne')">🥩 Carne</span>
+        <span class="search-tag" onclick="quickSearch('leche')">🥛 Leche</span>
+        <span class="search-tag" onclick="quickSearch('vacuna')">💉 Vacunas</span>
+        <span class="search-tag" onclick="quickSearch('forraje')">🌾 Forraje</span>
+        <span class="search-tag" onclick="quickSearch('ordeño')">🪣 Ordeño</span>
+        <span class="search-tag" onclick="quickSearch('ivermectina')">🧪 Ivermectina</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="section-header fade-in">
+      <span class="section-tag">Testimonios</span>
+      <h2>Lo que dicen los <span>productores</span></h2>
+      <p>Voces del sector ganadero ecuatoriano</p>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>Este sitio me enseñó la diferencia entre concentrado y suplemento vitamínico para mi ganado. Ahora mis vacas
+          producen más leche y están más sanas. ¡Información muy completa!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CR</div>
+          <div><strong>Carlos Rodríguez</strong><span>Ganadero lechero — Cayambe</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>El calendario sanitario me ayudó a organizarme mejor. Antes improvisaba las vacunas y perdía animales. Ahora
+          sigo el programa mes a mes y mi hato está perfectamente sano.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MT</div>
+          <div><strong>María Torres</strong><span>Productora — Loja</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>Para mi proyecto de grado fue una fuente increíble. Tiene todo: razas, productos, insumos veterinarios,
+          equipos... exactamente lo que necesitaba para mi investigación sobre ganadería.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JP</div>
+          <div><strong>Juan Pinto</strong><span>Estudiante de Agropecuaria — Quito</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO ARTICLES PREVIEW -->
+  <section class="info-section">
+    <div class="section-header fade-in">
+      <span class="section-tag">Aprender</span>
+      <h2>Información <span>educativa</span></h2>
+      <p>Artículos útiles para productores, estudiantes y profesionales del sector</p>
+      <div class="divider"></div>
+    </div>
+    <div class="articles-grid">
+      <a href="informacion.html" class="article-card fade-in">
+        <div class="article-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)">🐮</div>
+        <div class="article-body">
+          <p class="article-tag">Razas Bovinas</p>
+          <h3>Las razas de ganado más importantes de Latinoamérica</h3>
+          <p>Holstein, Brahman, Angus, Jersey y más. Características, producción y adaptación al clima.</p>
+          <span class="read-more">Leer artículo →</span>
+        </div>
+      </a>
+      <a href="informacion.html" class="article-card fade-in">
+        <div class="article-img" style="background:linear-gradient(135deg,#fff3e0,#ffcc80)">📅</div>
+        <div class="article-body">
+          <p class="article-tag">Calendario Sanitario</p>
+          <h3>Vacunación y desparasitación: guía mensual completa</h3>
+          <p>Qué hacer cada mes para mantener tu hato libre de enfermedades durante todo el año.</p>
+          <span class="read-more">Leer artículo →</span>
+        </div>
+      </a>
+      <a href="informacion.html" class="article-card fade-in">
+        <div class="article-img" style="background:linear-gradient(135deg,#e3f2fd,#90caf9)">✅</div>
+        <div class="article-body">
+          <p class="article-tag">Buenas Prácticas</p>
+          <h3>BPG: Cómo producir de forma segura y responsable</h3>
+          <p>Agua, bienestar animal, registros, higiene en ordeño y mucho más para mejorar tu finca.</p>
+          <span class="read-more">Leer artículo →</span>
+        </div>
+      </a>
+      <a href="informacion.html" class="article-card fade-in">
+        <div class="article-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">📖</div>
+        <div class="article-body">
+          <p class="article-tag">Glosario</p>
+          <h3>Términos ganaderos que todo productor debe conocer</h3>
+          <p>Hato, novillo, colostro, inseminación, mastitis, BPG, trazabilidad y 16 términos más.</p>
+          <span class="read-more">Leer glosario →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter-section">
+    <h2>📰 Mantente informado</h2>
+    <p>Suscríbete y recibe los últimos artículos sobre ganadería y manejo animal</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletterEmail" placeholder="Tu correo electrónico..." />
+      <button onclick="subscribeNewsletter()">Suscribirme</button>
+    </div>
+    <p class="newsletter-note">Sin spam. Solo contenido ganadero de valor. Cancela cuando quieras.</p>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-header">
+        <div class="modal-header-bg"></div>
+        <div class="modal-header-icon" id="modalIcon">🐄</div>
+      </div>
+      <div class="modal-body">
+        <span class="badge-cat" id="modalCat">Categoría</span>
+        <h2 id="modalTitle">Producto</h2>
+        <p id="modalDesc"></p>
+        <div class="modal-uses">
+          <h4>✅ Usos principales:</h4>
+          <ul id="modalUses"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="whatsapp-float"
+    href="https://wa.me/593991234567?text=Hola%2C%20me%20interesa%20consultar%20sobre%20productos%20ganaderos"
+    target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span>💬</span>
+    <span class="whatsapp-tooltip">¡Escríbenos!</span>
+  </a>
+
+  <!-- SCROLL TOP -->
+  <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">↑</button>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon">🐄</div>
+          <div><span>Productos de Ganadería</span><small>Sector Agropecuario</small></div>
+        </div>
+        <p>Tu fuente completa de información sobre productos, alimentos, insumos y buenas prácticas del sector ganadero
+          ecuatoriano.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Facebook">📘</a>
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="YouTube">▶️</a>
+          <a class="social-btn" href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="index.html">🏠 Inicio</a>
+        <a href="catalogo.html">📦 Catálogo</a>
+        <a href="informacion.html">📚 Información</a>
+        <a href="contacto.html">📞 Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <a href="catalogo.html?filter=animal">🐄 Origen Animal</a>
+        <a href="catalogo.html?filter=alimento">🌾 Nutrición Animal</a>
+        <a href="catalogo.html?filter=veterinaria">💉 Veterinaria</a>
+        <a href="catalogo.html?filter=equipo">🔧 Equipos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <a href="informacion.html">🐮 Razas de ganado</a>
+        <a href="informacion.html">📅 Calendario sanitario</a>
+        <a href="informacion.html">✅ Buenas prácticas</a>
+        <a href="informacion.html">📖 Glosario ganadero</a>
+        <a href="informacion.html">❓ Preguntas frecuentes</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Productos de Ganadería — Proyecto de Fin de Bachillerato</span>
+      <div class="footer-badge">💚 Hecho con pasión por el sector agropecuario</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Quick search tags
+    function quickSearch(term) {
+      window.location.href = 'catalogo.html?search=' + encodeURIComponent(term);
+    }
+    // Newsletter
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsletterEmail').value;
+      if (email && email.includes('@')) {
+        showToast('📧 ¡Gracias! Te has suscrito correctamente.');
+        document.getElementById('newsletterEmail').value = '';
+      } else {
+        showToast('⚠️ Por favor ingresa un email válido.');
+      }
+    }
+    // Home search buttons
+    document.getElementById('homeSearchBtn').addEventListener('click', () => {
+      const q = document.getElementById('homeSearch').value.trim();
+      if (q) window.location.href = 'catalogo.html?search=' + encodeURIComponent(q);
+      else showToast('✍️ Escribe un producto para buscar');
+    });
+    document.getElementById('homeSearch').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('homeSearchBtn').click();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Información Ganadera — Razas, Prácticas y Salud</title>
+    <meta name="description"
+        content="Información educativa sobre ganadería: razas bovinas, calendario sanitario, buenas prácticas y glosario." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐄</text></svg>" />
+    <style>
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .tab-btn {
+            background: var(--green-pale);
+            color: var(--green-dark);
+            border: 2px solid transparent;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--green-mid);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeTab 0.4s ease;
+        }
+
+        @keyframes fadeTab {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .gloss-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--green-light);
+        }
+
+        .gloss-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .gloss-card p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .faq-q {
+            padding: 18px 22px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+
+        .faq-q:hover {
+            background: var(--green-pale);
+        }
+
+        .faq-q.open {
+            background: var(--green-pale);
+            color: var(--green-dark);
+        }
+
+        .faq-a {
+            display: none;
+            padding: 0 22px 18px;
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+
+        .faq-a.open {
+            display: block;
+            animation: fadeTab 0.3s ease;
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+            font-style: normal;
+        }
+
+        .faq-q.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .races-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .races-table th {
+            background: var(--green-mid);
+            color: white;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .races-table td {
+            padding: 13px 18px;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            border-bottom: 1px solid #eef2ef;
+        }
+
+        .races-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .races-table tr:hover td {
+            background: var(--green-pale);
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .calendar-table th {
+            background: var(--brown-mid);
+            color: white;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .calendar-table td {
+            padding: 12px 18px;
+            font-size: 0.84rem;
+            color: var(--text-mid);
+            border-bottom: 1px solid #eef2ef;
+        }
+
+        .calendar-table tr:hover td {
+            background: #fff8f3;
+        }
+
+        .bpg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .bpg-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .bpg-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .bpg-card h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .bpg-card p {
+            font-size: 0.83rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a class="nav-logo" href="index.html">
+            <div class="logo-icon">🐄</div>
+            <div><span>Productos de Ganadería</span><small>Sector Agropecuario</small></div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="informacion.html" class="active">Información</a></li>
+            <li><a href="contacto.html" class="nav-cta">Contacto</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="info-hero">
+        <span class="hero-badge">📚 Área Educativa</span>
+        <h1>Información Ganadera</h1>
+        <p>Razas, buenas prácticas, calendario sanitario, glosario y preguntas frecuentes</p>
+    </div>
+
+    <!-- MAIN -->
+    <div class="info-main" style="max-width:1100px; margin:0 auto; padding:50px 5%;">
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('razas', this)">🐮 Razas de Ganado</button>
+            <button class="tab-btn" onclick="switchTab('calendario', this)">📅 Calendario Sanitario</button>
+            <button class="tab-btn" onclick="switchTab('bpg', this)">✅ Buenas Prácticas</button>
+            <button class="tab-btn" onclick="switchTab('glosario', this)">📖 Glosario</button>
+            <button class="tab-btn" onclick="switchTab('faq', this)">❓ FAQ</button>
+        </div>
+
+        <!-- ===== TAB: Razas ===== -->
+        <div class="tab-content active" id="tab-razas">
+            <div class="section-header" style="text-align:left; margin-bottom:28px;">
+                <span class="section-tag">Bovinos y Más</span>
+                <h2 style="font-family:'Merriweather',serif; font-size:1.8rem; color:var(--text-dark);">Principales
+                    <span style="color:var(--green-mid)">Razas Ganaderas</span></h2>
+                <p style="color:var(--text-light); max-width:100%;">Conoce las características de las razas más
+                    importantes en la ganadería latinoamericana.</p>
+            </div>
+
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:16px; color:var(--green-dark);">🐄 Bovinos de
+                Leche</h3>
+            <table class="races-table" style="margin-bottom:32px;">
+                <thead>
+                    <tr>
+                        <th>Raza</th>
+                        <th>Origen</th>
+                        <th>Producción de Leche</th>
+                        <th>Características</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🐄 Holstein Friesian</td>
+                        <td>Holanda</td>
+                        <td>25–35 litros/día</td>
+                        <td>La raza lechera más productiva del mundo. Pelaje blanco y negro.</td>
+                    </tr>
+                    <tr>
+                        <td>🐄 Jersey</td>
+                        <td>Reino Unido</td>
+                        <td>15–20 litros/día</td>
+                        <td>Leche con alto contenido de grasa. Talla pequeña. Muy rústica.</td>
+                    </tr>
+                    <tr>
+                        <td>🐄 Pardo Suizo</td>
+                        <td>Suiza</td>
+                        <td>18–25 litros/día</td>
+                        <td>Raza doble propósito. Excelente adaptación a zonas cálidas.</td>
+                    </tr>
+                    <tr>
+                        <td>🐄 Normando</td>
+                        <td>Francia</td>
+                        <td>15–22 litros/día</td>
+                        <td>Doble propósito. Leche con alta proteína para queso.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:16px; color:var(--green-dark);">🥩 Bovinos de
+                Carne</h3>
+            <table class="races-table" style="margin-bottom:32px;">
+                <thead>
+                    <tr>
+                        <th>Raza</th>
+                        <th>Origen</th>
+                        <th>Peso adulto</th>
+                        <th>Características</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🐂 Brahman</td>
+                        <td>India / EE.UU.</td>
+                        <td>600–900 kg</td>
+                        <td>Alta resistencia al calor y parásitos. Ideal para climas tropicales.</td>
+                    </tr>
+                    <tr>
+                        <td>🐂 Angus</td>
+                        <td>Escocia</td>
+                        <td>550–750 kg</td>
+                        <td>Carne de alta calidad y marmoleo. Sin cuernos (mocho).</td>
+                    </tr>
+                    <tr>
+                        <td>🐂 Charolais</td>
+                        <td>Francia</td>
+                        <td>700–1100 kg</td>
+                        <td>Excelente tasa de conversión. Pelaje blanco crema.</td>
+                    </tr>
+                    <tr>
+                        <td>🐂 Simmental</td>
+                        <td>Suiza</td>
+                        <td>700–900 kg</td>
+                        <td>Doble propósito. Alta ganancia de peso diaria.</td>
+                    </tr>
+                    <tr>
+                        <td>🐂 Gyr / Guzerá</td>
+                        <td>India</td>
+                        <td>400–600 kg</td>
+                        <td>Muy rústico y resistente. Base del ganado Cebu latinoamericano.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:16px; color:var(--green-dark);">🐖 Porcinos y 🐑
+                Ovinos más comunes</h3>
+            <table class="races-table">
+                <thead>
+                    <tr>
+                        <th>Especie / Raza</th>
+                        <th>Aptitud</th>
+                        <th>Características</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🐖 Landrace</td>
+                        <td>Carne</td>
+                        <td>Alto rendimiento en canal. Lomo largo y magro.</td>
+                    </tr>
+                    <tr>
+                        <td>🐖 Duroc</td>
+                        <td>Carne</td>
+                        <td>Crecimiento rápido. Carne con buena infiltración de grasa.</td>
+                    </tr>
+                    <tr>
+                        <td>🐖 Yorkshire</td>
+                        <td>Mixto</td>
+                        <td>La raza porcina más difundida en el mundo. Alta prolificidad.</td>
+                    </tr>
+                    <tr>
+                        <td>🐑 Merino</td>
+                        <td>Lana / Carne</td>
+                        <td>La raza ovina más importante por la calidad de su lana fina.</td>
+                    </tr>
+                    <tr>
+                        <td>🐑 Suffolk</td>
+                        <td>Carne</td>
+                        <td>Excelente producción de carne. Cabeza y patas negras.</td>
+                    </tr>
+                    <tr>
+                        <td>🐑 Pelibuey</td>
+                        <td>Carne</td>
+                        <td>Muy adaptado al trópico. No necesita esquila. Alta prolificidad.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== TAB: Calendario ===== -->
+        <div class="tab-content" id="tab-calendario">
+            <div class="section-header" style="text-align:left; margin-bottom:28px;">
+                <span class="section-tag">Prevención</span>
+                <h2 style="font-family:'Merriweather',serif; font-size:1.8rem; color:var(--text-dark);">Calendario <span
+                        style="color:var(--green-mid)">Sanitario</span> del Ganado</h2>
+                <p style="color:var(--text-light);">Guía mensual de vacunación y manejo sanitario para bovinos. Consulta
+                    siempre a tu médico veterinario.</p>
+            </div>
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Mes / Período</th>
+                        <th>Actividad Sanitaria</th>
+                        <th>Producto / Vacuna</th>
+                        <th>Observaciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>📅 Enero</td>
+                        <td>Desparasitación interna y externa</td>
+                        <td>Ivermectina, garrapaticida</td>
+                        <td>Inicio de año: todo el hato</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Febrero</td>
+                        <td>Vacunación Fiebre Aftosa</td>
+                        <td>Vacuna cepa O/A</td>
+                        <td>Obligatoria en muchos países, 2 veces/año</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Marzo</td>
+                        <td>Control de mosca y garrapata</td>
+                        <td>Pour-on, aspersión</td>
+                        <td>Inicio de época lluviosa</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Abril</td>
+                        <td>Vacunación Brucelosis (hembras)</td>
+                        <td>Vacuna Cepa 19 / RB51</td>
+                        <td>Solo terneras de 3–8 meses</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Mayo</td>
+                        <td>Vitaminas y suplementos</td>
+                        <td>Complejo A, D, E</td>
+                        <td>Al inicio de lluvias para evitar timpanismo</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Junio</td>
+                        <td>Desparasitación estratégica</td>
+                        <td>Antiparasitarios orales</td>
+                        <td>Parásitos gastrointestinales en terneros</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Julio</td>
+                        <td>Vacuna Ántrax (Carbunco)</td>
+                        <td>Bacillus anthracis esp.</td>
+                        <td>Zonas endémicas principalmente</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Agosto</td>
+                        <td>Segunda vacunación Fiebre Aftosa</td>
+                        <td>Vacuna cepa O/A</td>
+                        <td>Cobertura del 95% del hato</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Septiembre</td>
+                        <td>Control parásitos externos</td>
+                        <td>Baño de inmersión / pour-on</td>
+                        <td>Pico de garrapatas en época lluviosa</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Octubre</td>
+                        <td>Vacuna Rabia bovina</td>
+                        <td>Vacuna antirrábica</td>
+                        <td>Zonas con murciélagos vampiro</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Noviembre</td>
+                        <td>Desparasitación pre-época seca</td>
+                        <td>Ivermectina + albendazol</td>
+                        <td>Tratamiento estratégico antes de verano</td>
+                    </tr>
+                    <tr>
+                        <td>📅 Diciembre</td>
+                        <td>Revisión general del hato</td>
+                        <td>Vitaminas y minerales</td>
+                        <td>Revisión reproductiva, pesaje y registros</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="background:var(--green-pale); border-radius:var(--radius-md); padding:20px; margin-top:24px;">
+                <strong style="color:var(--green-dark);">⚠️ Importante:</strong>
+                <span style="color:var(--text-mid); font-size:0.88rem;"> Este calendario es orientativo. Los programas
+                    sanitarios deben ser ajustados por un médico veterinario según la región, las enfermedades locales y
+                    el tipo de producción.</span>
+            </div>
+        </div>
+
+        <!-- ===== TAB: BPG ===== -->
+        <div class="tab-content" id="tab-bpg">
+            <div class="section-header" style="text-align:left; margin-bottom:28px;">
+                <span class="section-tag">BPG</span>
+                <h2 style="font-family:'Merriweather',serif; font-size:1.8rem; color:var(--text-dark);">Buenas Prácticas
+                    <span style="color:var(--green-mid)">Ganaderas</span></h2>
+                <p style="color:var(--text-light);">Las BPG aseguran la calidad e inocuidad de los productos ganaderos y
+                    el bienestar animal.</p>
+            </div>
+            <div class="bpg-grid">
+                <div class="bpg-card">
+                    <div class="bpg-icon">🐄</div>
+                    <h3>Bienestar Animal</h3>
+                    <p>Proveer agua limpia, sombra y espacio suficiente. Evitar el estrés innecesario. Los animales bien
+                        manejados producen más.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">💧</div>
+                    <h3>Agua Limpia y Abundante</h3>
+                    <p>Un bovino lechero necesita hasta 80 litros de agua por día. El agua sucia reduce la producción y
+                        causa enfermedades.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">🌾</div>
+                    <h3>Manejo de Pasturas</h3>
+                    <p>Rotación de potreros para evitar sobrepastoreo, usar cercas eléctricas y dejar descansar el pasto
+                        mínimo 30 días.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">💉</div>
+                    <h3>Plan Sanitario</h3>
+                    <p>Cumplir el calendario de vacunación, desparasitar estratégicamente y llevar registros de todos
+                        los tratamientos aplicados.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">🧴</div>
+                    <h3>Higiene en Ordeño</h3>
+                    <p>Lavar ubres antes y después del ordeño. Usar sellador de pezones. Limpiar equipos con agua
+                        caliente y desinfectante.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">📋</div>
+                    <h3>Registros de Finca</h3>
+                    <p>Llevar registros de producción, reproductivos y sanitarios. Los registros permiten tomar mejores
+                        decisiones de manejo.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">🌱</div>
+                    <h3>Medio Ambiente</h3>
+                    <p>Proteger fuentes de agua, guardar bosques riparios y manejar adecuadamente los residuos sólidos y
+                        líquidos de la finca.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">🏷️</div>
+                    <h3>Identificación del Ganado</h3>
+                    <p>Marcar o colocar aretes a todos los animales. Facilita el control individual y es requisito para
+                        la trazabilidad de la carne.</p>
+                </div>
+                <div class="bpg-card">
+                    <div class="bpg-icon">🤝</div>
+                    <h3>Trabajo con Veterinario</h3>
+                    <p>Contar con un médico veterinario de confianza para diagnósticos, planes sanitarios y asesoría en
+                        mejoramiento genético.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TAB: Glosario ===== -->
+        <div class="tab-content" id="tab-glosario">
+            <div class="section-header" style="text-align:left; margin-bottom:28px;">
+                <span class="section-tag">Términos</span>
+                <h2 style="font-family:'Merriweather',serif; font-size:1.8rem; color:var(--text-dark);">Glosario <span
+                        style="color:var(--green-mid)">Ganadero</span></h2>
+                <p style="color:var(--text-light);">Términos técnicos y comunes del sector ganadero que todo productor
+                    debe conocer.</p>
+            </div>
+            <div class="glossary-grid">
+                <div class="gloss-card">
+                    <h4>Hato</h4>
+                    <p>Conjunto de animales de una finca o unidad productiva.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Novillo</h4>
+                    <p>Bovino macho castrado destinado a la producción de carne.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Vaquilla / Novilla</h4>
+                    <p>Hembra bovina joven que aún no ha parido.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Ternero / Ternera</h4>
+                    <p>Cría bovina menor de un año de edad.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Toro Reproductor</h4>
+                    <p>Macho bovino entero usado para reproducción.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Potrero</h4>
+                    <p>División de la finca donde pasta el ganado. Debe rotarse periódicamente.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Ensilaje</h4>
+                    <p>Forraje fermentado en ausencia de oxígeno para conservarse como alimento.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Mastitis</h4>
+                    <p>Infección de la ubre. Principal enfermedad en ganado lechero.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Colostro</h4>
+                    <p>Primera leche que produce la vaca después del parto. Rica en anticuerpos esenciales para el
+                        ternero.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Inseminación Artificial</h4>
+                    <p>Técnica reproductiva para depositar semen de toros genéticamente superiores.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Trazabilidad</h4>
+                    <p>Sistema de rastreo de un animal desde la finca hasta el consumidor final.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Conversión Alimenticia</h4>
+                    <p>Cantidad de alimento necesaria para producir un kilo de carne. Menor = más eficiente.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Zoonosis</h4>
+                    <p>Enfermedades que se transmiten entre animales y humanos. Ej: brucelosis, rabia.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Celo / Estro</h4>
+                    <p>Período de receptividad sexual de la hembra bovina. Dura 12–18 horas.</p>
+                </div>
+                <div class="gloss-card">
+                    <h4>Fotosíntesis</h4>
+                    <p>Proceso por el que el pasto convierte luz solar en materia orgánica comestible para el ganado.
+                    </p>
+                </div>
+                <div class="gloss-card">
+                    <h4>BPG</h4>
+                    <p>Buenas Prácticas Ganaderas. Normas para producir alimentos seguros respetando el bienestar
+                        animal.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TAB: FAQ ===== -->
+        <div class="tab-content" id="tab-faq">
+            <div class="section-header" style="text-align:left; margin-bottom:28px;">
+                <span class="section-tag">Preguntas</span>
+                <h2 style="font-family:'Merriweather',serif; font-size:1.8rem; color:var(--text-dark);">Preguntas <span
+                        style="color:var(--green-mid)">Frecuentes</span></h2>
+                <p style="color:var(--text-light);">Respuestas a las dudas más comunes sobre ganadería.</p>
+            </div>
+            <div id="faqList">
+                <div class="faq-item">
+                    <div class="faq-q">¿Cuánta agua necesita una vaca al día? <span class="arrow">▼</span></div>
+                    <div class="faq-a">Una vaca lechera puede consumir entre 60 y 100 litros de agua por día,
+                        dependiendo de la temperatura ambiental y su nivel de producción. En climas cálidos, el consumo
+                        puede ser mayor. El agua siempre debe estar limpia y disponible a libre consumo.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Cada cuánto se vacuna el ganado contra la fiebre aftosa? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">La fiebre aftosa se vacuna dos veces al año en la mayoría de países
+                        latinoamericanos, especialmente en los que aún están en proceso de eliminación. La campaña es
+                        generalmente obligatoria y coordinada por el gobierno veterinario (ICA, SENASA, AGROCALIDAD,
+                        etc.).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Qué diferencia hay entre ganado de carne y ganado de leche? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">El ganado de carne (brahman, angus, charolais) se seleccionan por su capacidad de
+                        ganar peso rápidamente y producir carne de calidad. El ganado de leche (holstein, jersey) se
+                        seleccionan por su alta producción láctea. Existen también razas de doble propósito que producen
+                        carne y leche razonablemente.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Qué es el colostro y por qué es importante? <span class="arrow">▼</span></div>
+                    <div class="faq-a">El colostro es la primera leche producida por la vaca en las primeras horas
+                        después del parto. Es fundamental para el ternero porque contiene inmunoglobulinas
+                        (anticuerpos), que protegen al recién nacido de enfermedades en los primeros meses de vida. El
+                        ternero debe recibirlo en las primeras 6 horas de vida.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Cómo sé si mi vaca tiene mastitis? <span class="arrow">▼</span></div>
+                    <div class="faq-a">Los síntomas de mastitis incluyen: leche con grumos o cambio de color, ubre
+                        inflamada y caliente, dolor al palpar la ubre, y reducción brusca de la producción. La prueba
+                        del tazón o California Mastitis Test (CMT) permite detectarla en el campo. Consulta siempre a un
+                        veterinario para el tratamiento antibiótico adecuado.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Cuándo se debe destetar un ternero? <span class="arrow">▼</span></div>
+                    <div class="faq-a">En sistemas de cría convencional, el destete se realiza entre los 6 y 8 meses de
+                        edad. En sistemas especializados de doble propósito, puede hacerse más temprano (3–4 meses) con
+                        destete precoz, lo que permite a la vaca producir más leche para venta.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿La ivermectina se puede usar en vacas en ordeño? <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-a">En general, la ivermectina no debe usarse en vacas en producción lechera
+                        destinadas al consumo humano, ya que los residuos pasan a la leche. Existen antiparasitarios
+                        específicos aprobados para uso en vacas lecheras. Siempre consulta el prospecto del producto y a
+                        tu veterinario.</div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end info-main -->
+
+    <!-- SCROLL TOP -->
+    <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo">
+                    <div class="logo-icon">🐄</div>
+                    <div><span>Productos de Ganadería</span><small>Sector Agropecuario</small></div>
+                </div>
+                <p>Tu fuente completa de información sobre productos, alimentos e insumos del sector ganadero.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Páginas</h4>
+                <a href="index.html">🏠 Inicio</a>
+                <a href="catalogo.html">📦 Catálogo</a>
+                <a href="informacion.html">📚 Información</a>
+                <a href="contacto.html">📞 Contacto</a>
+            </div>
+            <div class="footer-col">
+                <h4>Secciones</h4>
+                <a href="#" onclick="switchTab('razas', document.querySelectorAll('.tab-btn')[0]);return false;">🐮
+                    Razas</a>
+                <a href="#" onclick="switchTab('calendario', document.querySelectorAll('.tab-btn')[1]);return false;">📅
+                    Calendario</a>
+                <a href="#" onclick="switchTab('bpg', document.querySelectorAll('.tab-btn')[2]);return false;">✅ BPG</a>
+                <a href="#" onclick="switchTab('glosario', document.querySelectorAll('.tab-btn')[3]);return false;">📖
+                    Glosario</a>
+            </div>
+            <div class="footer-col">
+                <h4>Más</h4>
+                <a href="catalogo.html">📦 Ver Catálogo</a>
+                <a href="contacto.html">📞 Contacto</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Productos de Ganadería — Proyecto de Fin de Bachillerato</span>
+            <span>Hecho con 💚 para el sector agropecuario</span>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function switchTab(id, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + id).classList.add('active');
+            btn.classList.add('active');
+            window.scrollTo({ top: 200, behavior: 'smooth' });
+        }
+        // FAQ accordion
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const ans = q.nextElementSibling;
+                const isOpen = ans.classList.contains('open');
+                document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+                document.querySelectorAll('.faq-q').forEach(x => x.classList.remove('open'));
+                if (!isOpen) { ans.classList.add('open'); q.classList.add('open'); }
+            });
+        });
+    </script>
+</body>
+
+</html>

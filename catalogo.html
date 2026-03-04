@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Productos — Ganadería</title>
+    <meta name="description"
+        content="Catálogo completo de productos ganaderos: carne, leche, forrajes, vacunas, equipos de ordeño y más." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐄</text></svg>" />
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-icon">🐄</div>
+        <div class="preloader-bar">
+            <div class="preloader-fill"></div>
+        </div>
+        <p class="preloader-text">Cargando catálogo...</p>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a class="nav-logo" href="index.html">
+            <div class="logo-icon">🐄</div>
+            <div><span>Productos de Ganadería</span><small>Sector Agropecuario</small></div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html" class="active">Catálogo</a></li>
+            <li><a href="informacion.html">Información</a></li>
+            <li><a href="contacto.html" class="nav-cta">Contacto</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="catalog-hero">
+        <span class="hero-badge">📦 Catálogo Completo</span>
+        <h1>Todos los Productos</h1>
+        <p>Más de 24 productos ganaderos organizados en 4 categorías principales</p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <label>Filtrar por:</label>
+        <button class="filter-btn active" data-filter="all" id="f-all">🌿 Todos</button>
+        <button class="filter-btn" data-filter="animal" id="f-animal">🐄 Origen Animal</button>
+        <button class="filter-btn" data-filter="alimento" id="f-alimento">🌾 Nutrición</button>
+        <button class="filter-btn" data-filter="veterinaria" id="f-vet">💉 Veterinaria</button>
+        <button class="filter-btn" data-filter="equipo" id="f-equip">🔧 Equipos</button>
+        <span class="filter-count" id="productCount">24 productos</span>
+        <div class="filter-search">
+            🔍 <input type="text" id="catalogSearch" placeholder="Buscar producto..."
+                aria-label="Buscar en el catálogo" />
+        </div>
+    </div>
+
+    <!-- MAIN CATALOG -->
+    <div class="catalog-main">
+
+        <!-- ===== ORIGEN ANIMAL ===== -->
+        <div class="catalog-section-title">
+            <div class="cst-icon" style="background:#fff3e0">🐄</div>
+            <div>
+                <h2>Productos de Origen Animal</h2>
+                <p>Obtenidos directamente de los animales de ganadería</p>
+            </div>
+            <div class="cst-line"></div>
+        </div>
+        <div class="products-grid">
+
+            <div class="product-card" data-category="animal" data-name="carne de res cortes"
+                data-desc="carne bovino proteína">
+                <div class="product-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">🥩
+                    <span class="product-badge badge-pop">Popular</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Origen Animal</p>
+                    <h3>Carne de Res</h3>
+                    <p>Rico en proteínas, hierro y vitamina B12. Principal producto de la ganadería bovina de carne.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="carne">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="animal" data-name="leche derivados lácteos queso mantequilla"
+                data-desc="lácteos yogur crema">
+                <div class="product-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">🥛
+                    <span class="product-badge badge-pop">Popular</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Origen Animal</p>
+                    <h3>Leche y Derivados</h3>
+                    <p>Leche entera, queso, mantequilla, crema y yogur. Producto estrella de la ganadería lechera.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="leche">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="animal" data-name="cuero piel bovino"
+                data-desc="calzado marroquinería industria">
+                <div class="product-img" style="background:linear-gradient(135deg,#efebe9,#d7ccc8)">🦬</div>
+                <div class="product-info">
+                    <p class="product-cat">Origen Animal</p>
+                    <h3>Cuero y Pieles</h3>
+                    <p>Subproducto de alto valor. Se usa en calzado, bolsos, cinturones y artículos de moda.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="cuero">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="animal" data-name="huevo gallina avicultura"
+                data-desc="clasificación tamaño producción">
+                <div class="product-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)">🥚
+                    <span class="product-badge badge-nat">Natural</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Origen Animal</p>
+                    <h3>Huevos de Gallina</h3>
+                    <p>Clasificados en tallas AA, A y B. Convencionales, camperos y orgánicos disponibles.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="huevo">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="animal" data-name="lana fibra oveja textil"
+                data-desc="tejidos alfombras ropa">
+                <div class="product-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">🧶</div>
+                <div class="product-info">
+                    <p class="product-cat">Origen Animal</p>
+                    <h3>Lana y Fibras</h3>
+                    <p>Fibra natural de oveja. Suave, aislante y biodegradable. Ideal para tejidos y artesanías.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="lana">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="animal" data-name="miel abeja apicultura"
+                data-desc="antioxidante medicina natural">
+                <div class="product-img" style="background:linear-gradient(135deg,#fff9c4,#fff176)">🍯
+                    <span class="product-badge badge-nat">Natural</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Origen Animal</p>
+                    <h3>Miel de Abeja</h3>
+                    <p>Propiedades antibacterianas y antioxidantes. La apicultura complementa la ganadería.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="miel">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== ALIMENTOS ===== -->
+        <div class="catalog-section-title">
+            <div class="cst-icon" style="background:#e8f5e9">🌾</div>
+            <div>
+                <h2>Alimentos y Nutrición Animal</h2>
+                <p>Todo para alimentar y nutrir al ganado correctamente</p>
+            </div>
+            <div class="cst-line"></div>
+        </div>
+        <div class="products-grid">
+
+            <div class="product-card" data-category="alimento" data-name="forraje pasto heno bovino"
+                data-desc="cosecha natural campo">
+                <div class="product-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)">🌾
+                    <span class="product-badge badge-nat">Natural</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Alimentos y Nutrición</p>
+                    <h3>Forrajes y Pastos</h3>
+                    <p>Base de la alimentación bovina. Pastos naturales, mejorados y de corte para rumiantes.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="forraje">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="alimento" data-name="concentrado balanceado pienso"
+                data-desc="proteína carbohidrato engorde leche">
+                <div class="product-img" style="background:linear-gradient(135deg,#fff8e1,#ffcc80)">🌽
+                    <span class="product-badge badge-new">Nuevo</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Alimentos y Nutrición</p>
+                    <h3>Concentrados y Balanceados</h3>
+                    <p>Alimentos compuestos que mejoran la tasa de conversión alimenticia y la productividad.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="concentrado">Ver detalle
+                            →</button></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="alimento" data-name="sal mineral calcio fósforo"
+                data-desc="minerales suplemento bloques">
+                <div class="product-img" style="background:linear-gradient(135deg,#e0f7fa,#b2ebf2)">🧂</div>
+                <div class="product-info">
+                    <p class="product-cat">Alimentos y Nutrición</p>
+                    <h3>Sales Minerales</h3>
+                    <p>Bloques y sales con calcio, fósforo y oligoelementos para prevención de carencias.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="sal">Ver detalle →</button></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="alimento" data-name="vitamina suplemento a d e"
+                data-desc="complejo vitamínico inyectable">
+                <div class="product-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">💊</div>
+                <div class="product-info">
+                    <p class="product-cat">Alimentos y Nutrición</p>
+                    <h3>Suplementos Vitamínicos</h3>
+                    <p>Vitaminas A, D y E para etapas críticas: gestación, lactancia y épocas de sequía.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="vitaminas">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="alimento" data-name="melaza caña azúcar energía"
+                data-desc="bloque multinutricional urea">
+                <div class="product-img" style="background:linear-gradient(135deg,#d7ccc8,#bcaaa4)">🫙
+                    <span class="product-badge badge-nat">Natural</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Alimentos y Nutrición</p>
+                    <h3>Melaza y Subproductos</h3>
+                    <p>Fuente energética de bajo costo. Base para bloques multinutricionales con urea y sales.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="melaza">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="alimento" data-name="heno ensilaje conservación"
+                data-desc="reserva forrajera época seca">
+                <div class="product-img" style="background:linear-gradient(135deg,#f9fbe7,#f0f4c3)">🌿</div>
+                <div class="product-info">
+                    <p class="product-cat">Alimentos y Nutrición</p>
+                    <h3>Heno y Ensilaje</h3>
+                    <p>Pasto conservado para la época seca. El ensilaje fermenta en anaerobiosis para mayor valor
+                        nutricional.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="heno">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== VETERINARIA ===== -->
+        <div class="catalog-section-title">
+            <div class="cst-icon" style="background:#fce4ec">💉</div>
+            <div>
+                <h2>Insumos Veterinarios</h2>
+                <p>Salud, prevención y tratamiento del ganado</p>
+            </div>
+            <div class="cst-line"></div>
+        </div>
+        <div class="products-grid">
+
+            <div class="product-card" data-category="veterinaria" data-name="vacuna aftosa brucelosis ántrax"
+                data-desc="prevención enfermedades calendario">
+                <div class="product-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">💉</div>
+                <div class="product-info">
+                    <p class="product-cat">Insumos Veterinarios</p>
+                    <h3>Vacunas Ganaderas</h3>
+                    <p>Aftosa, brucelosis, ántrax y rabia bovina. El programa preventivo más importante del hato.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="vacuna">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="veterinaria"
+                data-name="antibiótico oxitetraciclina infección tratamiento" data-desc="bacteria pneumonia posparto">
+                <div class="product-img" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">🔬</div>
+                <div class="product-info">
+                    <p class="product-cat">Insumos Veterinarios</p>
+                    <h3>Antibióticos</h3>
+                    <p>Indicados para neumonías, infecciones posparto y mastitis. Siempre bajo prescripción veterinaria.
+                    </p>
+                    <div class="product-footer"><button class="more-btn" data-product="antibiotico">Ver detalle
+                            →</button></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="veterinaria" data-name="ivermectina antiparasitario parásito"
+                data-desc="nematodo garrapata mosca">
+                <div class="product-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">🧪
+                    <span class="product-badge badge-pop">Popular</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Insumos Veterinarios</p>
+                    <h3>Ivermectina</h3>
+                    <p>Antiparasitario de amplio espectro. Controla parásitos internos y externos eficazmente.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="ivermectina">Ver detalle
+                            →</button></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="veterinaria" data-name="garrapaticida baño aspersión"
+                data-desc="garrapata control tropical">
+                <div class="product-img" style="background:linear-gradient(135deg,#fff9c4,#fff176)">🐛</div>
+                <div class="product-info">
+                    <p class="product-cat">Insumos Veterinarios</p>
+                    <h3>Garrapaticidas</h3>
+                    <p>Control de garrapatas en bovinos. Disponibles en baño de inmersión, aspersión y pour-on.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="garrapaticida">Ver detalle
+                            →</button></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="veterinaria" data-name="suero vitamínico inyectable recuperación"
+                data-desc="complejo vitamínico posparto ternero">
+                <div class="product-img" style="background:linear-gradient(135deg,#e0f7fa,#b2ebf2)">🩺</div>
+                <div class="product-info">
+                    <p class="product-cat">Insumos Veterinarios</p>
+                    <h3>Sueros y Vitaminas Inyectables</h3>
+                    <p>Para recuperación de animales debilitados y apoyo en etapas de gestación y posparto.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="suero">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="veterinaria" data-name="material veterinario jeringa aguja bisturi"
+                data-desc="instrumental clínico inseminación">
+                <div class="product-img" style="background:linear-gradient(135deg,#efebe9,#d7ccc8)">🔧</div>
+                <div class="product-info">
+                    <p class="product-cat">Insumos Veterinarios</p>
+                    <h3>Material Veterinario</h3>
+                    <p>Jeringas, agujas, guantes, bisturís y kits de inseminación artificial para el campo.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="bisturi">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== EQUIPOS ===== -->
+        <div class="catalog-section-title">
+            <div class="cst-icon" style="background:#f3e5f5">🔧</div>
+            <div>
+                <h2>Equipos y Herramientas</h2>
+                <p>Todo lo necesario para el manejo y operación de la finca</p>
+            </div>
+            <div class="cst-line"></div>
+        </div>
+        <div class="products-grid">
+
+            <div class="product-card" data-category="equipo" data-name="equipo ordeño mecánico lechería"
+                data-desc="pezonera ordeñadora balde higiene">
+                <div class="product-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">🪣</div>
+                <div class="product-info">
+                    <p class="product-cat">Equipos y Herramientas</p>
+                    <h3>Equipos de Ordeño</h3>
+                    <p>Desde baldes y pezoneras hasta ordeñadoras mecánicas para mejorar eficiencia e higiene.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="ordenho">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="equipo" data-name="cerca alambrado potrero corral"
+                data-desc="alambre púas poste eléctrica">
+                <div class="product-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)">🏗️</div>
+                <div class="product-info">
+                    <p class="product-cat">Equipos y Herramientas</p>
+                    <h3>Cercas y Corrales</h3>
+                    <p>Alambre de púas, postes, mallas y cercas eléctricas para división de potreros y corrales.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="cerca">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="equipo" data-name="herramienta ganadera descornador marcador bozal"
+                data-desc="sujeción pesaje manejo">
+                <div class="product-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">🔨</div>
+                <div class="product-info">
+                    <p class="product-cat">Equipos y Herramientas</p>
+                    <h3>Herramientas Ganaderas</h3>
+                    <p>Descornadores, marcadores a fuego, bozales, lazos y balanzas ganaderas para el campo.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="herramientas">Ver detalle
+                            →</button></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="equipo"
+                data-name="inseminación artificial semen congelado nitrógeno" data-desc="mejora genética reproductiva">
+                <div class="product-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">🧊
+                    <span class="product-badge badge-new">Nuevo</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-cat">Equipos y Herramientas</p>
+                    <h3>Equipo de Inseminación</h3>
+                    <p>Tanques de nitrógeno, pistolas y fundas para inseminación artificial. Mejora genética del hato.
+                    </p>
+                    <div class="product-footer"><button class="more-btn" data-product="insem">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="equipo" data-name="establo comedero bebedero sombreadero"
+                data-desc="infraestructura alojamiento ganado">
+                <div class="product-img" style="background:linear-gradient(135deg,#d7ccc8,#bcaaa4)">🏠</div>
+                <div class="product-info">
+                    <p class="product-cat">Equipos y Herramientas</p>
+                    <h3>Infraestructura de Establo</h3>
+                    <p>Comederos, bebederos, sombreaderos y bañaderos para el bienestar animal en finca.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="establo">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="equipo" data-name="desinfectante limpieza higiene yodo cloro"
+                data-desc="mastitis higiene leche ordeño">
+                <div class="product-img" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">🧴</div>
+                <div class="product-info">
+                    <p class="product-cat">Equipos y Herramientas</p>
+                    <h3>Desinfectantes y Limpieza</h3>
+                    <p>Yodo, cloro, formol y cal para higiene de establos, sala de ordeño y prevención de mastitis.</p>
+                    <div class="product-footer"><button class="more-btn" data-product="desinfec">Ver detalle →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div><!-- end catalog-main -->
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-header">
+                <div class="modal-header-bg"></div>
+                <div class="modal-header-icon" id="modalIcon">🐄</div>
+            </div>
+            <div class="modal-body">
+                <span class="badge-cat" id="modalCat">Categoría</span>
+                <h2 id="modalTitle">Producto</h2>
+                <p id="modalDesc"></p>
+                <div class="modal-uses">
+                    <h4>✅ Usos principales:</h4>
+                    <ul id="modalUses"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHATSAPP FLOAT -->
+    <a class="whatsapp-float" href="https://wa.me/593991234567" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <span>💬</span>
+        <span class="whatsapp-tooltip">¡Escríbenos!</span>
+    </a>
+
+    <!-- SCROLL TOP -->
+    <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="nav-logo">
+                    <div class="logo-icon">🐄</div>
+                    <div><span>Productos de Ganadería</span><small>Sector Agropecuario</small></div>
+                </div>
+                <p>Tu fuente completa de información sobre productos, alimentos e insumos del sector ganadero
+                    ecuatoriano.</p>
+                <div class="footer-social">
+                    <a class="social-btn" href="#">📘</a>
+                    <a class="social-btn" href="#">📷</a>
+                    <a class="social-btn" href="#">▶️</a>
+                    <a class="social-btn" href="#">💬</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Páginas</h4>
+                <a href="index.html">🏠 Inicio</a>
+                <a href="catalogo.html">📦 Catálogo</a>
+                <a href="informacion.html">📚 Información</a>
+                <a href="contacto.html">📞 Contacto</a>
+            </div>
+            <div class="footer-col">
+                <h4>Categorías</h4>
+                <a href="#" onclick="document.getElementById('f-animal').click();return false;">🐄 Origen Animal</a>
+                <a href="#" onclick="document.getElementById('f-alimento').click();return false;">🌾 Nutrición</a>
+                <a href="#" onclick="document.getElementById('f-vet').click();return false;">💉 Veterinaria</a>
+                <a href="#" onclick="document.getElementById('f-equip').click();return false;">🔧 Equipos</a>
+            </div>
+            <div class="footer-col">
+                <h4>Información</h4>
+                <a href="informacion.html">📖 Razas ganaderas</a>
+                <a href="informacion.html">📅 Calendario Sanitario</a>
+                <a href="informacion.html">✅ Buenas Prácticas</a>
+                <a href="informacion.html">❓ FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Productos de Ganadería — Proyecto de Fin de Bachillerato</span>
+            <div class="footer-badge">💚 Hecho con pasión por el sector agropecuario</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Pre-filter from URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const filter = params.get('filter');
+            if (filter) {
+                const btn = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+                if (btn) { btn.click(); }
+            }
+        });
+    </script>
+</body>
+
+</html>
