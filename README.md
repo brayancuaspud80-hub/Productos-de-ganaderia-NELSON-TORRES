@@ -105,8 +105,8 @@ Este sitio puede publicarse gratuitamente en:
 
 ## 👨‍💻 Autor
 
-Desarrollado por: **[Tu nombre aquí]**  
-Institución: **[Nombre del colegio]**  
+Desarrollado por: **Leiton Cuaspud Brayan Sebastian**  
+Institución: **Unidad Educativa Nelson Isauro Torres**  
 Año: **2026**
 
 ---
