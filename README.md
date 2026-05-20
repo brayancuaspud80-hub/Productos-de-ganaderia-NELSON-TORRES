@@ -15,7 +15,7 @@ Fue desarrollada como proyecto de fin de bachillerato con el objetivo de digital
 
 ## 🌐 Ver el sitio en línea
 
-🔗 **[Ver página web]([URL de Render aquí])**
+🔗 **[Ver página web](https://github.com/brayancuaspud80-hub/Productos-de-ganaderia-NELSON-TORRES)**
 
 ---
 
@@ -86,7 +86,7 @@ Productos_ganaderia/
 
 1. Clona el repositorio:
 ```bash
-git clone https://github.com/TU-USUARIO/productos-ganaderia.git
+git clone https://github.com/brayancuaspud80-hub/Productos-de-ganaderia-NELSON-TORRES.git
 ```
 
 2. Abre el archivo `index.html` en tu navegador.  
